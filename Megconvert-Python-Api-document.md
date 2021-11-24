@@ -4,6 +4,7 @@
 tracemodule 系列转换主要负责处理ONNX，CAFFE和TFLITE等后端框架
 ### ONNX:zap:
 ``` python
+from mgeconvert.converters.tm_to_onnx import tracedmodule_to_onnx 
 onnx = tracedmodule_to_onnx(
     traced_module, # tracemodule 文件
     output="out.onnx", # 输出文件路径
@@ -21,6 +22,7 @@ onnx = tracedmodule_to_onnx(
 执行该段代码后，会在输出out.onnx的onnx文件，转换结束
 ### CAFFE:fire:
 ``` python
+from mgeconvert.converters.tm_to_caffe import tracedmodule_to_caffe  
 caffe = tracedmodule_to_caffe(
     traced_module, # tracemodule 文件
     prototxt="out.prototxt", # 输出的caffe proto的文件名
@@ -39,3 +41,19 @@ caffe = tracedmodule_to_caffe(
 ```
 
 ### TFLITE:wrench:
+```
+from mgeconvert.converters.tm_to_tflite import tracedmodule_to_tflite 
+tflite = tracedmodule_to_tflite(
+    traced_module, # tracemodule 文件
+    output="out.tflite", # 输出的名称
+    input_data_type: str = None, # 输入的dtype
+    input_scales: Union[float, List[float]] = None, # 输入的scale
+    input_zero_points: Union[int, List[int]] = None, # 输入的 zero_points
+    require_quantize=False, # 是否需要量化信息
+    param_fake_quant=False, # 是否对weight 等做预量化，后保存
+    quantize_file_path="quant_params.json", # 导出的json 文件名称
+    graph_name="graph", # 图名称
+    mtk=False, # 是否是mtk 平台
+    outspec=None, # 指定tracemodule的后端
+):
+```
