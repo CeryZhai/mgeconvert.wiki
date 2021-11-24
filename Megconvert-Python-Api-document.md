@@ -5,7 +5,7 @@ tracemodule 系列转换主要负责处理ONNX，CAFFE和TFLITE等后端框架
 ### ONNX:zap:
 ``` python
 from mgeconvert.converters.tm_to_onnx import tracedmodule_to_onnx 
-onnx = tracedmodule_to_onnx(
+tracedmodule_to_onnx(
     traced_module, # tracemodule 文件
     output="out.onnx", # 输出文件路径
     graph_name="graph", # graph的名称
@@ -23,7 +23,7 @@ onnx = tracedmodule_to_onnx(
 ### CAFFE:fire:
 ``` python
 from mgeconvert.converters.tm_to_caffe import tracedmodule_to_caffe  
-caffe = tracedmodule_to_caffe(
+tracedmodule_to_caffe(
     traced_module, # tracemodule 文件
     prototxt="out.prototxt", # 输出的caffe proto的文件名
     caffemodel="out.caffemodel", # 输出caffemodel 的文件名
@@ -43,7 +43,7 @@ caffe = tracedmodule_to_caffe(
 ### TFLITE:wrench:
 ``` python
 from mgeconvert.converters.tm_to_tflite import tracedmodule_to_tflite 
-tflite = tracedmodule_to_tflite(
+tracedmodule_to_tflite(
     traced_module, # tracemodule 文件
     output="out.tflite", # 输出的名称
     input_data_type: str = None, # 输入的dtype
@@ -60,5 +60,37 @@ tflite = tracedmodule_to_tflite(
 
 ## Mge 系列(ONNX,CAFFE,TFLTIE)
 ### ONNX:zap:
+``` python
+from mgeconvert.converters.mge_to_onnx import mge_to_onnx
+mge_to_onnx(
+    mge_fpath, #mge 文件
+    output="out.onnx", # 输出文件名称
+    graph_name="graph", # graph的名称
+    opset=8, # opset 的版本
+    outspec=None # 指定转换后端
+)
+```
 ### CAFFE:fire:
+``` python
+from mgeconvert.converters.mge_to_caffe import mge_to_caffe
+mge_to_caffe(
+    mge_fpath, # mge 文件路径
+    prototxt="out.prototxt", # 指定的输出文件
+    caffemodel="out.caffemodel", # caffe的模型文件
+    outspec=None, # 指定终端
+    use_empty_blobs=False, # 是否使用空blob
+    convert_backend: BackEnd = BackEnd.CAFFE, # 转换的后端
+)
+```
 ### TFLITE:wrench:
+``` python
+from mgeconvert.converters.mge_to_tflite import mge_to_tflite   
+mge_to_tflite(
+    mge_fpath, # 指定的mge路径 
+    output="out.tflite", # 指定的输出文件
+    graph_name="graph", # 图的名称
+    mtk=False, # 是否mtk 平台
+    disable_nhwc=False, # 是否禁用nhwc
+    outspec=None, # 指定的输出
+)                                                                                                                                                                                                                                                                                                     
+```
