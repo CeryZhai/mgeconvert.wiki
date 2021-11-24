@@ -94,3 +94,5 @@ mge_to_tflite(
     outspec=None, # 指定的输出
 )                                                                                                                                                                                                                                                                                                     
 ```
+
+see [readme](https://github.com/CeryZhai/mgeconvert#readme) for details
